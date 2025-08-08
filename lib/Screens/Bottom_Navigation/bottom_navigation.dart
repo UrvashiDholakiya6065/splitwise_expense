@@ -29,7 +29,7 @@ class BottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('data')),
+
       body: Obx(
             () => IndexedStack(
           index: controller.selectedIndex.value,

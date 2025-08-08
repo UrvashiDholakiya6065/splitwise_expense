@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-import 'package:splitexpenses_app/Screens/Group_List/group_list.dart';
 
 import '../../Db_Service/db_service.dart';
 import '../../Models/Group_Model/group_model.dart';
@@ -25,17 +25,18 @@ class CreateGroup extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: IconButton(
-              onPressed: () async {
-                if (controller.formKey.currentState!.validate()) {
-                  final insertData = GroupModel(
-                    name: controller.groupNameController.text,
-                  );
-                  await DbService.instance.insertSplit(insertData.toMap());
-                  Get.offAll(BottomNavigation());
-                }
-
-              },
-              icon: Icon(Icons.check, color: Color(0xff24bda5)),
+                onPressed: () async {
+                  if (controller.formKey.currentState!.validate()) {
+                    final insertData = GroupModel(
+                      name: controller.groupNameController.text,
+                    );
+                    await DbService.instance.insertSplit(insertData.toMap());
+                    controller.groupNameController.clear();
+                    Fluttertoast.showToast(msg: "Group Created successfully!");
+                    Get.offAll(BottomNavigation());
+                  }
+                },
+                icon: Icon(Icons.check, color: Color(0xff24bda5)),
             ),
           ),
         ],
@@ -47,7 +48,6 @@ class CreateGroup extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

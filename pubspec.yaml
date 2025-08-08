@@ -37,6 +37,9 @@ dependencies:
   sqflite:
   path_provider:
   get:
+  table_calendar:
+  intl:
+  fluttertoast:
 
 dev_dependencies:
   flutter_test:

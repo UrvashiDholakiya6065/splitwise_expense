@@ -2,15 +2,21 @@
 class UserModel {
   final int? id;
   final String name;
-  final String? email;
+  final int groupId;
+  bool isChecked;
 
-  UserModel({this.id, required this.name, this.email});
+  UserModel({
+    this.id,
+     this.name='',
+    this.groupId=0,
+    this.isChecked=false
+  });
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
-      id: map['id'],
-      name: map['name'],
-      email: map['email'],
+      id: map['id'] ,
+      name: map['name'] ?? '',
+      groupId: map['groupId'] ?? 0,
     );
   }
 
@@ -18,7 +24,7 @@ class UserModel {
     return {
       'id': id,
       'name': name,
-      'email': email,
+      'groupId': groupId,
     };
   }
 }
